@@ -33,7 +33,8 @@ import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { findActiveKeyByHash, touchLastUsed } from '@/lib/api-keys/store';
 import { hashApiKey, looksLikeApiKey } from '@/lib/api-keys/keys';
 import { hasScope, type ApiScope } from '@/lib/api-keys/scopes';
-import { forbidden, rateLimited, unauthorized } from '@/lib/api/v1/respond';
+import { ApiError, forbidden, rateLimited, unauthorized } from '@/lib/api/v1/respond';
+import { checkPlan } from '@/lib/billing/entitlements';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 
 export interface ApiKeyContext {
@@ -103,11 +104,19 @@ export async function requireApiKey(
     throw forbidden(`This API key is missing the '${scope}' scope`);
   }
 
+  // Varoflow billing: the public API needs an active plan that
+  // includes API access. Fails open if the billing lookup errors.
+  const admin = supabaseAdmin();
+  const plan = await checkPlan(row.account_id, { feature: 'api' }, admin);
+  if (!plan.ok) {
+    throw new ApiError('payment_required', plan.message, 402);
+  }
+
   touchLastUsed(row.id);
 
   return {
     authType: 'api_key',
-    supabase: supabaseAdmin(),
+    supabase: admin,
     accountId: row.account_id,
     keyId: row.id,
     scopes: row.scopes,

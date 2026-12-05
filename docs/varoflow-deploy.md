@@ -27,7 +27,7 @@ Settings once Active:
 - **Security → WAF → Custom rules → Create rule** "Allow Meta webhook":
   - When: `(http.host eq "app.varoflow.com" and starts_with(http.request.uri.path, "/api/whatsapp/webhook"))`
   - Action: **Skip** → all remaining custom rules, rate limiting rules, managed rules, Super Bot Fight Mode / Bot Fight Mode, and browser integrity check.
-  - Do the same for `/api/v1/` (customers' server-to-server API calls) and `/api/automations/cron` (the Supabase cron ping).
+  - Do the same for `/api/v1/` (customers' server-to-server API calls), `/api/automations/cron` (the Supabase cron ping) and `/api/billing/webhook` (Razorpay).
   - Without this, Bot Fight Mode can challenge Meta's POSTs and inbound WhatsApp messages stop arriving with no error in the app.
 - **Network:** WebSockets on (default). Realtime goes to `*.supabase.co`, not through Cloudflare, but keep it on.
 
@@ -71,6 +71,7 @@ DNS records for the app (values come from Hostinger in step 4):
 | `ALLOWED_INVITE_HOSTS` | `app.varoflow.com` |
 | `AUTOMATION_CRON_SECRET` | `openssl rand -hex 32` |
 | `NEXT_PUBLIC_APP_LOCALE` | `en` |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Razorpay Dashboard; see `docs/varoflow-billing.md` |
 | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENVIRONMENT=production` | From Sentry project (optional until Sentry is set up) |
 | `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Optional, for readable stack traces |
 

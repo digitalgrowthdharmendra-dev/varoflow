@@ -163,6 +163,29 @@ BEGIN
     RAISE EXCEPTION 'anon can execute dashboard_overview — migration 059 grants are wrong';
   END IF;
 
+  -- 061 billing (Varoflow)
+  IF to_regclass('public.plans') IS NULL
+     OR to_regclass('public.account_subscriptions') IS NULL
+     OR to_regclass('public.billing_events') IS NULL THEN
+    RAISE EXCEPTION 'billing tables are missing — migration 061 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.plans WHERE is_default_trial) THEN
+    RAISE EXCEPTION 'no default trial plan — migration 061 seed did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'accounts_start_trial')
+     OR NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'contacts_enforce_plan_limit') THEN
+    RAISE EXCEPTION 'billing triggers are missing — migration 061 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.account_entitlements(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'anon can execute account_entitlements — migration 061 grants are wrong';
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'account_subscriptions' AND cmd <> 'SELECT'
+  ) THEN
+    RAISE EXCEPTION 'account_subscriptions must be read-only to clients — migration 061 policies are wrong';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
