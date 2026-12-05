@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored minified opus-recorder encoder worker (served statically).
     "public/opus/**",
+    // Marketing site is a separate Next app with its own build.
+    "marketing/**",
   ]),
 ]);
 
