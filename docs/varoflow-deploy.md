@@ -108,3 +108,15 @@ git merge upstream/main   # resolve conflicts, run typecheck + tests, then push
 ```
 
 Varoflow-specific code lives in new files where possible (`src/config/brand.ts`, `ops/`, `sentry.*.config.ts`, `docs/varoflow-*.md`) to keep merges small.
+
+## 8. WhatsApp Embedded Signup (after Meta Tech Provider approval)
+
+Lets customers connect their number with "Continue with Facebook" in Settings → WhatsApp instead of pasting IDs and tokens.
+
+1. App Dashboard → **Facebook Login for Business → Settings → Client OAuth settings**: turn on Client OAuth login, Web OAuth login, Enforce HTTPS, Embedded Browser OAuth Login, Strict Mode and Login with the JavaScript SDK. Add `app.varoflow.com` to **Allowed domains** and `https://app.varoflow.com/` to **Valid OAuth redirect URIs**.
+2. **Facebook Login for Business → Configurations → Create from template** → "WhatsApp Embedded Signup Configuration With 60 Expiration Token". Select only WhatsApp accounts as assets. Copy the configuration ID.
+3. WhatsApp → Configuration → Webhook fields: also subscribe to `account_update`.
+4. Hostinger env: `NEXT_PUBLIC_META_APP_ID` (= `META_APP_ID`) and `NEXT_PUBLIC_META_ES_CONFIG_ID`. Redeploy (public values are baked in at build).
+5. Test with a fresh account: the flow should end with "WhatsApp connected", a two-step PIN shown once, and status Registered.
+
+What happens on the server: the one-time code is exchanged for the customer's business token (`/oauth/access_token`), then the same connect logic as the manual form verifies the number, registers it with a random 6-digit PIN and subscribes the WABA to the app. Customers add their own payment method in WhatsApp Manager; Meta bills them directly.
