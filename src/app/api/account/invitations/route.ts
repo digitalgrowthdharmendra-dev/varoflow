@@ -34,6 +34,7 @@ import {
 } from "@/lib/rate-limit";
 import { getT } from "@/lib/i18n/translate";
 import { BRAND } from "@/config/brand";
+import { planGate } from "@/lib/billing/entitlements";
 
 const t = getT("Api");
 
@@ -181,6 +182,9 @@ export async function POST(request: Request) {
       RATE_LIMITS.adminAction,
     );
     if (!limit.success) return rateLimitResponse(limit);
+
+    const blocked = await planGate(ctx.accountId, { countSeats: true });
+    if (blocked) return blocked;
 
     const body = (await request.json().catch(() => null)) as
       | { role?: unknown; expiresInDays?: unknown; label?: unknown }

@@ -24,7 +24,8 @@ export type ApiErrorCode =
   | 'bad_request' // malformed input
   | 'not_found'
   | 'internal'
-  | 'unavailable';
+  | 'unavailable'
+  | 'payment_required'; // account's plan is inactive or lacks the feature
 
 /**
  * Typed error a route (or `requireApiKey`) can throw and have mapped
