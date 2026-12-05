@@ -186,6 +186,18 @@ BEGIN
     RAISE EXCEPTION 'account_subscriptions must be read-only to clients — migration 061 policies are wrong';
   END IF;
 
+  -- 062: operator functions exist and are NOT callable by client roles.
+  IF to_regprocedure('public.platform_account_overview()') IS NULL
+     OR to_regprocedure('public.platform_extend_trial(uuid, integer, text)') IS NULL THEN
+    RAISE EXCEPTION 'platform admin functions missing — migration 062 not applied';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.platform_account_overview()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.platform_account_overview()', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.platform_extend_trial(uuid, integer, text)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.platform_extend_trial(uuid, integer, text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'platform admin functions are executable by a client role — migration 062 grants are wrong';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
