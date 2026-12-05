@@ -43,7 +43,7 @@ DNS records for the app (values come from Hostinger in step 4):
 3. Authentication → URL Configuration:
    - Site URL: `https://app.varoflow.com`
    - Redirect URLs: `https://app.varoflow.com/**`
-4. Authentication → Emails → SMTP: plug in Resend (step 3). Edit the email templates' wording to say Varoflow.
+4. Authentication → Emails → SMTP: plug in Resend (step 3). Then paste the branded templates from `supabase/templates/` (subjects listed in its README).
 5. Copy `URL`, `anon` key and `service_role` key into the Hostinger env vars.
 
 ## 3. Resend (email)
@@ -74,6 +74,7 @@ DNS records for the app (values come from Hostinger in step 4):
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Razorpay Dashboard; see `docs/varoflow-billing.md` |
 | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENVIRONMENT=production` | From Sentry project (optional until Sentry is set up) |
 | `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Optional, for readable stack traces |
+| `PLATFORM_ADMIN_EMAILS` | Your own login email(s), comma separated; opens `/admin`. See `docs/varoflow-ops.md` |
 
 `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.
 
@@ -99,6 +100,8 @@ Run `ops/supabase-cron.sql` once in the Supabase SQL editor, replacing the place
 - [ ] Reply from the inbox; it arrives on the phone.
 - [ ] An automation with a 1-minute Wait step completes (proves the cron).
 - [ ] Trigger a test error; it shows in Sentry with no message body or phone number attached.
+- [ ] `https://app.varoflow.com/api/health` returns `{"status":"ok"}` and the uptime monitor is green.
+- [ ] `/admin` shows your test workspace when logged in as a listed admin, and a 404 for any other user.
 
 ## Pulling upstream wacrm updates
 
