@@ -7,7 +7,7 @@ monitoring and auth emails. Deployment itself is in `varoflow-deploy.md`.
 
 A read-mostly list of every workspace: owner email, plan, status, trial
 or renewal date, members, contacts, WhatsApp connection and last message,
-with totals for paying accounts, trials and MRR before GST.
+with totals for paying accounts, trials and MRR (what subscribers pay per month).
 
 **Access.** Set `PLATFORM_ADMIN_EMAILS` on Hostinger to your login
 email(s), comma separated, then redeploy. Only a *verified* login whose
