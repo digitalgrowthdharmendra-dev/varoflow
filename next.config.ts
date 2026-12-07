@@ -4,6 +4,19 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+// Supabase public vars are inlined at build time, so a build without them
+// produces an app that can't sign anyone in. Say so loudly in the build log
+// (the build itself still succeeds, so the cause is easy to read).
+for (const name of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]) {
+  if (!process.env[name]) {
+    console.warn(
+      `\n[varoflow] ${name} is not set for this build` +
+        (process.env.VERCEL_ENV ? ` (Vercel env: ${process.env.VERCEL_ENV})` : "") +
+        ". Add it in Vercel > Settings > Environment Variables for this environment, then redeploy.\n",
+    );
+  }
+}
+
 /**
  * Baseline security headers applied to every response.
  *
