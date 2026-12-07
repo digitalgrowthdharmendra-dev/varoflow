@@ -2050,9 +2050,13 @@
         "dark": "다크"
       },
       "themes": {
+        "teal": {
+          "name": "Varoflow 틸",
+          "tagline": "기본값 — Varoflow 브랜드 색상입니다."
+        },
         "violet": {
           "name": "바이올렛",
-          "tagline": "자신감에 경쾌함을 더한 기본 테마입니다."
+          "tagline": "자신감에 경쾌함을 더한 테마입니다."
         },
         "emerald": {
           "name": "에메랄드",
@@ -2270,7 +2274,7 @@
     "titleJoin": "계정 만들고 참여하기",
     "title": "계정 만들기",
     "descJoin": "이메일을 인증한 뒤 초대를 수락해 팀에 참여하세요.",
-    "desc": "WhatsApp용 CRM Template을 시작하세요",
+    "desc": "Varoflow 14일 무료 체험을 시작하세요",
     "fullNameLabel": "이름",
     "fullNamePlaceholder": "홍길동",
     "emailLabel": "이메일",

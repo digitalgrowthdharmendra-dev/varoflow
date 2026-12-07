@@ -15,5 +15,5 @@ export const BRAND = {
   appUrl: "https://app.varoflow.com",
   supportEmail: "support@varoflow.com",
   /** Primary brand color, used by generated icons. Swap when brand colors are final. */
-  primaryColor: "#7c3aed",
+  primaryColor: "#0e3b43",
 } as const;
