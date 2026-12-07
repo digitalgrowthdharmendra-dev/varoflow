@@ -57,7 +57,8 @@ DROP TRIGGER IF EXISTS set_updated_at ON plans;
 CREATE TRIGGER set_updated_at BEFORE UPDATE ON plans
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
--- Launch catalogue. Prices are monthly, excluding GST, in paise.
+-- Launch catalogue. Prices are monthly, in paise (the full price while
+-- Varoflow is not GST-registered; see docs/varoflow-billing.md).
 -- Set razorpay_plan_id after creating matching plans in Razorpay.
 INSERT INTO plans (id, name, description, price_monthly, max_seats, max_contacts,
                    feature_broadcasts, feature_ai, feature_api, is_default_trial, sort_order)
