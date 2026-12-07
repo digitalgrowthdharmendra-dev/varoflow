@@ -58,3 +58,27 @@ update plans set max_contacts = 5000 where id = 'starter';
 ```
 
 A price change also needs a new Razorpay plan (Razorpay plans are immutable): create it, then update `razorpay_plan_id`. Existing subscribers stay on their old price until they change plan.
+
+## GST
+
+Varoflow launches unregistered for GST, which is allowed while turnover
+from services stays under ₹20 lakh a year (₹10 lakh in special-category
+states), including sales to customers in other states. In that mode the
+plan price is the whole price: Razorpay plans use the same amount as
+`plans.price_monthly`, and no "+ GST" is shown in the app or on
+varoflow.com.
+
+After registering:
+
+1. Set `NEXT_PUBLIC_GST_REGISTERED=true` on Hostinger and redeploy. The
+   billing page then shows "+ GST".
+2. On the marketing site set `GST_REGISTERED = true` and `GSTIN` in
+   `marketing/src/lib/site.ts`.
+3. Create new Razorpay plans whose amount includes 18% GST (for example
+   ₹999 becomes ₹1,178.82), point `plans.razorpay_plan_id` at them, and
+   turn on GST invoices in Razorpay with your GSTIN. Existing subscribers
+   stay on their old plan until they change plan; tell them before you
+   move them.
+
+Track turnover monthly: registration is due within 30 days of crossing
+the threshold.

@@ -78,7 +78,7 @@ export default async function PlatformAdminPage() {
     { label: "In trial", value: trialing.length.toLocaleString("en-IN") },
     { label: "WhatsApp connected", value: connected.toLocaleString("en-IN") },
     {
-      label: "MRR before GST",
+      label: "MRR",
       value: new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(mrrPaise / 100),
     },
   ];

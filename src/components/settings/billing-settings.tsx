@@ -292,7 +292,7 @@ export function BillingSettings() {
     <div>
       <SettingsPanelHead
         title="Billing"
-        description="Your plan, usage and payments. Prices are per month and exclude 18% GST. WhatsApp conversation charges are billed by Meta directly to your WhatsApp Business Account."
+        description={`Your plan, usage and payments. Prices are per month${BRAND.gstRegistered ? ' and exclude 18% GST' : ''}. WhatsApp conversation charges are billed by Meta directly to your WhatsApp Business Account.`}
       />
 
       <Card>
@@ -352,7 +352,7 @@ export function BillingSettings() {
                 {plan.description ? <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p> : null}
                 <p className="mt-4">
                   <span className="text-2xl font-bold text-foreground">{formatPrice(plan.price_monthly, plan.currency)}</span>
-                  <span className="text-sm text-muted-foreground"> / month + GST</span>
+                  <span className="text-sm text-muted-foreground"> / month{BRAND.gstRegistered ? ' + GST' : ''}</span>
                 </p>
                 <ul className="mt-4 flex-1 space-y-2 text-sm">
                   {features.map((f) => (
