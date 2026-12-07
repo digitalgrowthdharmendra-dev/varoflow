@@ -44,7 +44,7 @@ export default function Terms() {
       <h2>5. Plans, trial and payment</h2>
       <ul>
         <li>New workspaces get a {TRIAL_DAYS}-day free trial of the Growth plan. No payment details are needed for the trial.</li>
-        <li>Paid plans are billed monthly in advance in Indian rupees through Razorpay. Prices on our <Link href="/pricing/">pricing page</Link> exclude GST, which is added to each invoice.</li>
+        <li>Paid plans are billed monthly in advance in Indian rupees through Razorpay. Prices on our <Link href="/pricing/">pricing page</Link> {SITE.gstRegistered ? "exclude GST, which is added to each invoice" : "are the full amount charged; we are not registered for GST, so none is added"}.</li>
         <li>Subscriptions renew automatically until cancelled. See our <Link href="/refund-policy/">refund and cancellation policy</Link>.</li>
         <li>We may change prices with at least 30 days&rsquo; notice by email. Changes apply from your next billing period.</li>
         <li>If a payment fails and is not resolved, features that add data or send messages are paused until it is. Your existing data is kept.</li>

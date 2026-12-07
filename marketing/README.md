@@ -34,7 +34,8 @@ assets; Cloudflare Pages applies it automatically.
 
 Edit `src/lib/site.ts`:
 
-- `legalName`, `address`, `phone`: your registered business details.
+- `address`, `phone`: your business address and support number. `legalName` is set for a sole proprietor; change it once a company is registered.
+- `gstRegistered` / `gstin`: leave off until GST-registered, then switch on together with the app's `NEXT_PUBLIC_GST_REGISTERED`.
   Razorpay checks that these appear on Terms, Refund and Contact.
 - Plan prices and limits must match the `plans` table in the app
   (`supabase/migrations/061_billing.sql`).

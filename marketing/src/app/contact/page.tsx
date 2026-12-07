@@ -18,8 +18,9 @@ export default function Contact() {
         <p>Phone: {SITE.phone}</p>
         <h2>Privacy and data requests</h2>
         <p><a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a></p>
-        <h2>Registered office</h2>
+        <h2>Business address</h2>
         <p>{SITE.legalName}<br />{SITE.address}</p>
+        {SITE.gstRegistered && SITE.gstin ? <p>GSTIN: {SITE.gstin}</p> : null}
       </div>
     </article>
   );

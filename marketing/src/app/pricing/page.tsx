@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { PlanCards } from "@/components/plan-cards";
 import { Faq } from "@/components/faq";
 import { CtaBand } from "@/components/cta-band";
-import { TRIAL_DAYS } from "@/lib/site";
+import { TRIAL_DAYS, gstSuffix } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: `WhatsApp CRM plans from ₹999 a month plus GST. ${TRIAL_DAYS}-day free trial, no card needed, cancel any time.`,
+  description: `WhatsApp CRM plans from ₹999 a month${gstSuffix()}. ${TRIAL_DAYS}-day free trial, no card needed, cancel any time.`,
   alternates: { canonical: "/pricing/" },
 };
 

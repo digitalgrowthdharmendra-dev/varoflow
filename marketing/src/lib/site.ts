@@ -12,18 +12,27 @@ export const SITE = {
   privacyEmail: "privacy@varoflow.com",
   // Replace before launch: needed on Terms, Privacy, Refund and Contact
   // pages for Razorpay KYC and Meta App Review.
-  legalName: "[Registered business name]",
+  // Sole proprietor until a company is registered.
+  legalName: "Dharmendra Singh Karan, trading as Varoflow",
   address: "[Registered office address, City, State, PIN, India]",
   phone: "[+91 support number]",
   description:
     "Varoflow is a WhatsApp CRM for growing Indian businesses: a shared team inbox, broadcasts, automations and sales pipelines on the official WhatsApp Business API.",
-  legalUpdated: "5 December 2026",
+  legalUpdated: "7 December 2026",
+  // Off while turnover is under the ₹20 lakh GST threshold. After
+  // registering: set true, fill gstin, and switch the app's
+  // NEXT_PUBLIC_GST_REGISTERED too (docs/varoflow-billing.md).
+  gstRegistered: false as boolean,
+  gstin: "",
 } as const;
+
+/** " + GST" after a price, only once GST-registered. */
+export const gstSuffix = () => (SITE.gstRegistered ? " + GST" : "");
 
 export interface Plan {
   id: "starter" | "growth" | "pro";
   name: string;
-  pricePerMonth: number; // INR, before GST
+  pricePerMonth: number; // INR per month (before GST once registered)
   pitch: string;
   seats: number;
   contacts: number;
@@ -61,8 +70,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Nothing is deleted. You can still read and reply to chats, but adding contacts, sending broadcasts and inviting teammates pause until you choose a plan.",
   },
   {
-    q: "Do you issue GST invoices?",
-    a: "Yes. Prices exclude 18% GST, and every payment comes with a GST invoice for your business.",
+    q: "Is GST added to the price?",
+    a: SITE.gstRegistered
+      ? "Prices exclude 18% GST, and every payment comes with a GST invoice for your business."
+      : "No. The price you see is the price you pay. Varoflow is not GST-registered yet, so no GST is charged and payments come with a receipt rather than a GST invoice.",
   },
   {
     q: "Can I cancel any time?",

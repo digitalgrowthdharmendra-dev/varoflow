@@ -1,4 +1,4 @@
-import { PLANS, SITE, TRIAL_DAYS, inr } from "@/lib/site";
+import { PLANS, SITE, TRIAL_DAYS, gstSuffix, inr } from "@/lib/site";
 
 const n = (v: number) => v.toLocaleString("en-IN");
 
@@ -11,7 +11,7 @@ export function PlanCards() {
             {p.highlighted && <span className="plan-tag">Included in your free trial</span>}
             <h3 id={`plan-${p.id}`}>{p.name}</h3>
             <p className="plan-price">
-              {inr(p.pricePerMonth)} <small>/ month + GST</small>
+              {inr(p.pricePerMonth)} <small>/ month{gstSuffix()}</small>
             </p>
             <p className="plan-pitch">{p.pitch}</p>
             <ul>
@@ -29,7 +29,7 @@ export function PlanCards() {
         ))}
       </div>
       <p className="pricing-note">
-        Prices are in Indian rupees and exclude 18% GST. WhatsApp conversation charges are billed by Meta directly to your WhatsApp Business Account at Meta&rsquo;s rates. No card needed to start the trial.
+        Prices are in Indian rupees{SITE.gstRegistered ? " and exclude 18% GST" : ", with no GST added"}. WhatsApp conversation charges are billed by Meta directly to your WhatsApp Business Account at Meta&rsquo;s rates. No card needed to start the trial.
       </p>
     </>
   );

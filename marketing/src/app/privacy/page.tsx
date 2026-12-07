@@ -23,7 +23,7 @@ export default function Privacy() {
         <thead><tr><th>Data</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Name, work email, password (stored hashed), workspace name</td><td>To create and secure your account</td></tr>
-          <tr><td>Billing name, GSTIN, address; payment status from Razorpay</td><td>To bill you and issue GST invoices. We never see or store full card or bank details.</td></tr>
+          <tr><td>Billing name, GSTIN if you give one, address; payment status from Razorpay</td><td>To bill you and send receipts or invoices. We never see or store full card or bank details.</td></tr>
           <tr><td>WhatsApp Business Account ID, phone number ID, access token</td><td>To send and receive messages for your business through Meta&rsquo;s Cloud API. Tokens are stored encrypted.</td></tr>
           <tr><td>Contacts, messages, media, notes, deals you store in {SITE.name}</td><td>To provide the service to your business</td></tr>
           <tr><td>Log data: IP address, browser, pages used, errors</td><td>Security, debugging and keeping the service reliable</td></tr>
