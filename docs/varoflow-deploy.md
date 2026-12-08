@@ -134,3 +134,10 @@ Supabase project (`varoflow-preview`, Mumbai) and these Vercel variables:
 `META_APP_SECRET` (placeholder), `PLATFORM_ADMIN_EMAILS`,
 `NEXT_PUBLIC_APP_LOCALE`. WhatsApp, Razorpay and emails are not wired up
 in the preview. Production still runs on Hostinger as described above.
+
+Each variable must be enabled for the **Preview** environment, not only
+Production. `NEXT_PUBLIC_*` values are inlined at build time, so after
+adding or changing one, push to the branch (or redeploy that branch's
+deployment) to rebuild. A preview built without them builds fine but
+answers every page with `500 MIDDLEWARE_INVOCATION_FAILED`, and the build
+log prints a `[varoflow] … is not set for this build` warning.
