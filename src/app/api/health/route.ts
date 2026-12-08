@@ -17,7 +17,19 @@ async function checkDatabase(): Promise<boolean> {
   });
   try {
     // Inside the try: supabaseAdmin() throws if its env vars are missing.
-    const query = supabaseAdmin().from("plans").select("id").limit(1);
+    const started = Date.now();
+    const query = Promise.resolve(supabaseAdmin().from("plans").select("id").limit(1));
+    // If the probe times out, still log how the query ends, so a slow or
+    // hanging database connection can be told apart from a rejected one.
+    void query.then(
+      (res) => {
+        const ms = Date.now() - started;
+        if (ms >= DB_TIMEOUT_MS) {
+          console.error(`[health] late database result after ${ms}ms:`, res.error?.message ?? "ok");
+        }
+      },
+      (err) => console.error(`[health] database query rejected after ${Date.now() - started}ms:`, err),
+    );
     const { error } = await Promise.race([query, timeout]);
     if (error) console.error("[health] database check failed:", error.message);
     return !error;
