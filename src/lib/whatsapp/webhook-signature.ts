@@ -84,3 +84,21 @@ export function verifyTokenMatches(stored: string, presented: string): boolean {
   const b = crypto.createHash('sha256').update(presented).digest()
   return crypto.timingSafeEqual(a, b)
 }
+
+/**
+ * Platform-level webhook verify token (`META_WEBHOOK_VERIFY_TOKEN`).
+ *
+ * On a hosted install the Meta app's webhook is set up once by the
+ * operator, before any customer has connected a number, and customers
+ * who connect through Embedded Signup never type a verify token. So the
+ * operator's own token must verify on its own. Unset or blank means no
+ * platform token (per-account tokens still work).
+ */
+export function matchesPlatformVerifyToken(
+  presented: string,
+  configured: string | undefined = process.env.META_WEBHOOK_VERIFY_TOKEN,
+): boolean {
+  const token = configured?.trim()
+  if (!token) return false
+  return verifyTokenMatches(token, presented)
+}

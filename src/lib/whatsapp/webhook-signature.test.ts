@@ -4,6 +4,7 @@ import {
   parseAppSecrets,
   verifyMetaWebhookSignature,
   verifyTokenMatches,
+  matchesPlatformVerifyToken,
 } from "./webhook-signature";
 
 const SECRET = process.env.META_APP_SECRET!;
@@ -150,3 +151,19 @@ describe("verifyTokenMatches", () => {
     expect(verifyTokenMatches("abc", "abc\0")).toBe(false);
   });
 });
+
+describe('matchesPlatformVerifyToken', () => {
+  it('accepts the configured platform token', () => {
+    expect(matchesPlatformVerifyToken('s3cret-token', 's3cret-token')).toBe(true)
+  })
+  it('ignores surrounding whitespace in the configured value', () => {
+    expect(matchesPlatformVerifyToken('s3cret-token', '  s3cret-token\n')).toBe(true)
+  })
+  it('rejects a different token', () => {
+    expect(matchesPlatformVerifyToken('guess', 's3cret-token')).toBe(false)
+  })
+  it('rejects everything when no platform token is configured', () => {
+    expect(matchesPlatformVerifyToken('', undefined)).toBe(false)
+    expect(matchesPlatformVerifyToken('', '   ')).toBe(false)
+  })
+})

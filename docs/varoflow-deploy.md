@@ -70,6 +70,7 @@ DNS records for the app (values come from Hostinger in step 4):
 | `NEXT_PUBLIC_SITE_URL` | `https://app.varoflow.com` |
 | `ALLOWED_INVITE_HOSTS` | `app.varoflow.com` |
 | `AUTOMATION_CRON_SECRET` | `openssl rand -hex 32` |
+| `META_WEBHOOK_VERIFY_TOKEN` | `openssl rand -hex 32`; the same string goes in Meta's webhook Verify token |
 | `NEXT_PUBLIC_APP_LOCALE` | `en` |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Razorpay Dashboard; see `docs/varoflow-billing.md` |
 | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENVIRONMENT=production` | From Sentry project (optional until Sentry is set up) |
@@ -81,8 +82,8 @@ DNS records for the app (values come from Hostinger in step 4):
 
 1. Meta App → WhatsApp → Configuration → Webhook:
    - Callback URL: `https://app.varoflow.com/api/whatsapp/webhook`
-   - Verify token: a long random string; use the same string in every Varoflow account's WhatsApp settings (see `docs/multi-waba.md`).
-   - Subscribe to the `messages` field (and `message_template_status_update`).
+   - Verify token: the value of `META_WEBHOOK_VERIFY_TOKEN` (`openssl rand -hex 32`, set it in Hostinger first). Customers who connect through Embedded Signup never type a verify token, so this platform token is what verifies the webhook.
+   - Subscribe to `messages`, `message_template_status_update`, `message_template_quality_update` and `message_template_components_update`. The last three keep template approval, quality and Meta's edits in sync without a manual "Sync from Meta".
 2. App Settings → Basic: Privacy Policy URL `https://varoflow.com/privacy`, Terms URL `https://varoflow.com/terms`, Data deletion URL `https://varoflow.com/data-deletion` (live after Phase 4).
 
 ## 6. Automation cron
@@ -108,3 +109,15 @@ git merge upstream/main   # resolve conflicts, run typecheck + tests, then push
 ```
 
 Varoflow-specific code lives in new files where possible (`src/config/brand.ts`, `ops/`, `sentry.*.config.ts`, `docs/varoflow-*.md`) to keep merges small.
+
+## 8. WhatsApp Embedded Signup (after Meta Tech Provider approval)
+
+Lets customers connect their number with "Continue with Facebook" in Settings → WhatsApp instead of pasting IDs and tokens.
+
+1. App Dashboard → **Facebook Login for Business → Settings → Client OAuth settings**: turn on Client OAuth login, Web OAuth login, Enforce HTTPS, Embedded Browser OAuth Login, Strict Mode and Login with the JavaScript SDK. Add `app.varoflow.com` to **Allowed domains** and `https://app.varoflow.com/` to **Valid OAuth redirect URIs**.
+2. **Facebook Login for Business → Configurations → Create from template** → "WhatsApp Embedded Signup Configuration With 60 Expiration Token". Select only WhatsApp accounts as assets. Copy the configuration ID.
+3. WhatsApp → Configuration → Webhook fields: also subscribe to `account_update`.
+4. Hostinger env: `NEXT_PUBLIC_META_APP_ID` (= `META_APP_ID`) and `NEXT_PUBLIC_META_ES_CONFIG_ID`. Redeploy (public values are baked in at build).
+5. Test with a fresh account: the flow should end with "WhatsApp connected", a two-step PIN shown once, and status Registered.
+
+What happens on the server: the one-time code is exchanged for the customer's business token (`/oauth/access_token`), then the same connect logic as the manual form verifies the number, registers it with a random 6-digit PIN and subscribes the WABA to the app. Customers add their own payment method in WhatsApp Manager; Meta bills them directly.
