@@ -29,6 +29,15 @@ export function createClient() {
     )
   }
 
+  // A key copied from a masked view (e.g. "eyJhbGci•••") can't go in an
+  // HTTP header; fail with a message that says which value to fix instead
+  // of the browser's "non ISO-8859-1 code point" fetch error.
+  if (/[^\x20-\x7e]/.test(anonKey)) {
+    throw new Error(
+      'NEXT_PUBLIC_SUPABASE_ANON_KEY contains characters that are not part of a real key (often "•••" from a masked copy). Paste the key again from Supabase > Settings > API Keys and rebuild.'
+    )
+  }
+
   browserClient = createBrowserClient(url, anonKey)
   return browserClient
 }
