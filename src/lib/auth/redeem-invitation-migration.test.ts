@@ -14,6 +14,11 @@ const tablesWithoutDomainData = new Set([
   "account_invitations",
   "member_presence",
   "pending_message_statuses",
+  // Varoflow billing (061): every account gets a trial row, so these
+  // are not user data. An account with a live paid subscription is
+  // protected separately by the accounts_prevent_billed_delete trigger.
+  "account_subscriptions",
+  "billing_events",
 ]);
 
 function accountScopedTables(): Set<string> {
