@@ -141,3 +141,8 @@ adding or changing one, push to the branch (or redeploy that branch's
 deployment) to rebuild. A preview built without them builds fine but
 answers every page with `500 MIDDLEWARE_INVOCATION_FAILED`, and the build
 log prints a `[varoflow] … is not set for this build` warning.
+
+Paste each value into its own variable. A whole `.env` block pasted into
+one value (for example `SUPABASE_SERVICE_ROLE_KEY`) makes every server-side
+database call fail with `Headers.set: … is an invalid header value`, which
+`/api/health` reports as `database: fail`.
