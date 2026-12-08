@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "rm -rf .next && next build",
+  "regions": [
+    "bom1"
+  ]
+}
