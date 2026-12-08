@@ -17,6 +17,7 @@ import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
+  matchesPlatformVerifyToken,
 } from '@/lib/whatsapp/webhook-signature'
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
@@ -170,6 +171,15 @@ export async function GET(request: Request) {
         { error: 'Missing verification parameters' },
         { status: 400 }
       )
+    }
+
+    // The operator's platform token verifies without any account row
+    // (the Meta app webhook is set up before customers connect).
+    if (matchesPlatformVerifyToken(verifyToken)) {
+      return new Response(challenge, {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain' },
+      })
     }
 
     // Fetch all whatsapp configs to check verify tokens
