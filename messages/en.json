@@ -2050,9 +2050,13 @@
         "dark": "dark"
       },
       "themes": {
+        "teal": {
+          "name": "Varoflow Teal",
+          "tagline": "The default — the Varoflow brand colour."
+        },
         "violet": {
           "name": "Violet",
-          "tagline": "The default — confident, slightly playful."
+          "tagline": "Confident, slightly playful."
         },
         "emerald": {
           "name": "Emerald",
@@ -2270,7 +2274,7 @@
     "titleJoin": "Create account & join",
     "title": "Create account",
     "descJoin": "Verify your email, then accept the invitation to join your team.",
-    "desc": "Get started with CRM Template for WhatsApp",
+    "desc": "Start your 14-day free trial of Varoflow",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "John Doe",
     "emailLabel": "Email",

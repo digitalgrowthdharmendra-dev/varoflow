@@ -2050,9 +2050,13 @@
         "dark": "oscuro"
       },
       "themes": {
+        "teal": {
+          "name": "Turquesa Varoflow",
+          "tagline": "El predeterminado: el color de la marca Varoflow."
+        },
         "violet": {
           "name": "Violeta",
-          "tagline": "El predeterminado: transmite confianza con un toque divertido."
+          "tagline": "Transmite confianza con un toque divertido."
         },
         "emerald": {
           "name": "Esmeralda",
@@ -2270,7 +2274,7 @@
     "titleJoin": "Crear cuenta y unirse",
     "title": "Crear cuenta",
     "descJoin": "Verifica tu correo y luego acepta la invitación para unirte a tu equipo.",
-    "desc": "Empieza a usar la Plantilla de CRM para WhatsApp",
+    "desc": "Empieza tu prueba gratuita de 14 días de Varoflow",
     "fullNameLabel": "Nombre completo",
     "fullNamePlaceholder": "Juan Pérez",
     "emailLabel": "Correo electrónico",

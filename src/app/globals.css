@@ -66,7 +66,7 @@
  *
  *   1. MODE   (light / dark)  → neutral surfaces. Selected with
  *      `document.documentElement.dataset.mode`. Defaults to dark.
- *   2. ACCENT (violet / …)    → the primary color only. Selected
+ *   2. ACCENT (teal / violet / …)    → the primary color only. Selected
  *      with `document.documentElement.dataset.theme`.
  *
  * The two compose: any accent works in either mode. Neutral
@@ -76,7 +76,7 @@
  * --sidebar-ring) live in the ACCENT blocks. They set disjoint
  * variables, so cascade order between them doesn't matter.
  *
- * `:root` carries the dark-mode + violet defaults so a visitor
+ * `:root` carries the dark-mode + teal defaults so a visitor
  * renders correctly before JS runs; the boot script in
  * layout.tsx replays the saved mode + accent before first paint.
  *
@@ -159,7 +159,24 @@ html[data-mode="light"] {
 
 /* ---- ACCENT: primary color ---- */
 
+/* Varoflow brand: teal primary with marigold as the second chart
+ * colour, matching varoflow.com and the auth emails. Brighter than the
+ * site's ink (#0e3b43) so it reads on the app's dark surfaces. */
 :root,
+html[data-theme="teal"] {
+  --primary: oklch(0.66 0.11 185);
+  --primary-foreground: oklch(0.17 0.03 205);
+  --primary-hover: oklch(0.72 0.1 185);
+  --primary-soft: oklch(0.66 0.11 185 / 0.12);
+  --primary-soft-2: oklch(0.66 0.11 185 / 0.22);
+  --ring: oklch(0.66 0.11 185);
+  --chart-1: oklch(0.66 0.11 185);
+  --chart-2: oklch(0.78 0.15 70);
+  --sidebar-primary: oklch(0.66 0.11 185);
+  --sidebar-primary-foreground: oklch(0.17 0.03 205);
+  --sidebar-ring: oklch(0.66 0.11 185);
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);

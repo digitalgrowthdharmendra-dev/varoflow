@@ -124,3 +124,26 @@ Lets customers connect their number with "Continue with Facebook" in Settings �
 5. Test with a fresh account: the flow should end with "WhatsApp connected", a two-step PIN shown once, and status Registered.
 
 What happens on the server: the one-time code is exchanged for the customer's business token (`/oauth/access_token`), then the same connect logic as the manual form verifies the number, registers it with a random 6-digit PIN and subscribes the WABA to the app. Customers add their own payment method in WhatsApp Manager; Meta bills them directly.
+
+## Preview deployments (Vercel)
+
+Before launch, Vercel builds a preview of every pushed branch, so PRs can
+be clicked through without touching production. The preview uses its own
+Supabase project (`varoflow-preview`, Mumbai) and these Vercel variables:
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY` (preview-only),
+`META_APP_SECRET` (placeholder), `PLATFORM_ADMIN_EMAILS`,
+`NEXT_PUBLIC_APP_LOCALE`. WhatsApp, Razorpay and emails are not wired up
+in the preview. Production still runs on Hostinger as described above.
+
+Each variable must be enabled for the **Preview** environment, not only
+Production. `NEXT_PUBLIC_*` values are inlined at build time, so after
+adding or changing one, push to the branch (or redeploy that branch's
+deployment) to rebuild. A preview built without them builds fine but
+answers every page with `500 MIDDLEWARE_INVOCATION_FAILED`, and the build
+log prints a `[varoflow] … is not set for this build` warning.
+
+Paste each value into its own variable. A whole `.env` block pasted into
+one value (for example `SUPABASE_SERVICE_ROLE_KEY`) makes every server-side
+database call fail with `Headers.set: … is an invalid header value`, which
+`/api/health` reports as `database: fail`.
